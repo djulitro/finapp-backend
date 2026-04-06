@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Infrastructure\Models\Cycle;
-use App\Infrastructure\Models\Week;
+use App\Models\Cycle;
+use App\Models\Week;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WeekFactory extends Factory

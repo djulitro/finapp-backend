@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Models;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class SavingsTransaction extends Model
+class CycleRecurringExpenseStatus extends Model
 {
-    use HasFactory, HasUuids;
+    use HasUuids;
 
-    protected $table = 'savings_transactions';
+    protected $table = 'cycle_recurring_expense_statuses';
 
     protected $fillable = [
         'id',
-        'user_id',
         'cycle_id',
-        'amount',
-        'type',
-        'reason',
-        'description',
-        'date',
+        'recurring_expense_id',
+        'status',
+        'paid_at',
     ];
 
     protected $casts = [
-        'amount' => 'decimal:2',
-        'date'   => 'date',
+        'paid_at' => 'datetime',
     ];
 
     public function cycle(): BelongsTo
     {
         return $this->belongsTo(Cycle::class, 'cycle_id');
+    }
+
+    public function recurringExpense(): BelongsTo
+    {
+        return $this->belongsTo(RecurringExpense::class, 'recurring_expense_id');
     }
 }

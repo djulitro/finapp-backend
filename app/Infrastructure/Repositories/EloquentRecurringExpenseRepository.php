@@ -7,7 +7,7 @@ namespace App\Infrastructure\Repositories;
 use App\Domain\Entities\RecurringExpense as RecurringExpenseEntity;
 use App\Domain\Repositories\RecurringExpenseRepositoryInterface;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\RecurringExpense as RecurringExpenseModel;
+use App\Models\RecurringExpense as RecurringExpenseModel;
 
 class EloquentRecurringExpenseRepository implements RecurringExpenseRepositoryInterface
 {

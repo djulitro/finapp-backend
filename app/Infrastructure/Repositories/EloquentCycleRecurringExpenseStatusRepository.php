@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Repositories;
 
 use App\Domain\Repositories\CycleRecurringExpenseStatusRepositoryInterface;
-use App\Infrastructure\Models\CycleRecurringExpenseStatus;
+use App\Models\CycleRecurringExpenseStatus;
 use Illuminate\Support\Str;
 
 class EloquentCycleRecurringExpenseStatusRepository implements CycleRecurringExpenseStatusRepositoryInterface

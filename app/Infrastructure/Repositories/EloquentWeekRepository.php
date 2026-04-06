@@ -7,7 +7,7 @@ namespace App\Infrastructure\Repositories;
 use App\Domain\Entities\Week as WeekEntity;
 use App\Domain\Repositories\WeekRepositoryInterface;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\Week as WeekModel;
+use App\Models\Week as WeekModel;
 
 class EloquentWeekRepository implements WeekRepositoryInterface
 {

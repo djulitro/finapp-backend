@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Infrastructure\Models\RecurringExpense;
-use App\Infrastructure\Models\SavingsTransaction;
+use App\Models\RecurringExpense;
+use App\Models\SavingsTransaction;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -17,54 +17,54 @@ class DatabaseSeeder extends Seeder
         $demoUser = User::firstOrCreate(
             ['email' => 'demo@finapp.test'],
             [
-                'name'     => 'Demo User',
+                'name'     => 'Usuario Demo',
                 'password' => Hash::make('password'),
             ]
         );
 
-        // Recurring expenses - needs
+        // Gastos recurrentes - necesidades
         RecurringExpense::factory()->needs()->create([
             'user_id'    => $demoUser->id,
-            'name'       => 'Rent',
-            'amount'     => 800.00,
+            'name'       => 'Arriendo',
+            'amount'     => 400000.00,
             'start_date' => '2026-01-01',
         ]);
         RecurringExpense::factory()->needs()->create([
             'user_id'    => $demoUser->id,
-            'name'       => 'Electricity',
-            'amount'     => 80.00,
+            'name'       => 'Electricidad',
+            'amount'     => 50000.00,
             'start_date' => '2026-01-01',
         ]);
         RecurringExpense::factory()->needs()->create([
             'user_id'    => $demoUser->id,
             'name'       => 'Internet',
-            'amount'     => 40.00,
+            'amount'     => 25000.00,
             'start_date' => '2026-01-01',
         ]);
 
-        // Recurring expenses - wants_fixed
+        // Gastos recurrentes - gustos fijos
         RecurringExpense::factory()->wantsFixed()->create([
             'user_id'    => $demoUser->id,
             'name'       => 'Netflix',
-            'amount'     => 15.99,
+            'amount'     => 8990.00,
             'start_date' => '2026-01-01',
         ]);
         RecurringExpense::factory()->wantsFixed()->create([
             'user_id'    => $demoUser->id,
-            'name'       => 'Gym',
-            'amount'     => 30.00,
+            'name'       => 'Gimnasio',
+            'amount'     => 30000.00,
             'start_date' => '2026-01-01',
         ]);
 
-        // Initial savings
+        // Ahorro inicial
         SavingsTransaction::factory()->deposit()->create([
             'user_id'     => $demoUser->id,
-            'amount'      => 500.00,
+            'amount'      => 300000.00,
             'reason'      => 'emergency',
-            'description' => 'Initial savings deposit',
+            'description' => 'Depósito de ahorro inicial',
             'date'        => '2026-01-15',
         ]);
 
-        $this->command->info('Seeder done. Login: demo@finapp.test / password');
+        $this->command->info('Datos de prueba creados. Login: demo@finapp.test / password');
     }
 }

@@ -7,7 +7,7 @@ namespace App\Infrastructure\Repositories;
 use App\Domain\Entities\SavingsTransaction as SavingsTransactionEntity;
 use App\Domain\Repositories\SavingsTransactionRepositoryInterface;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\SavingsTransaction as SavingsTransactionModel;
+use App\Models\SavingsTransaction as SavingsTransactionModel;
 
 class EloquentSavingsTransactionRepository implements SavingsTransactionRepositoryInterface
 {

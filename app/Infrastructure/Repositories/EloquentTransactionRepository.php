@@ -7,7 +7,7 @@ namespace App\Infrastructure\Repositories;
 use App\Domain\Entities\Transaction as TransactionEntity;
 use App\Domain\Repositories\TransactionRepositoryInterface;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\Transaction as TransactionModel;
+use App\Models\Transaction as TransactionModel;
 
 class EloquentTransactionRepository implements TransactionRepositoryInterface
 {

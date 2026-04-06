@@ -8,7 +8,7 @@ use App\Domain\Entities\Allocation as AllocationEntity;
 use App\Domain\Repositories\AllocationRepositoryInterface;
 use App\Domain\ValueObjects\AllocationTarget;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\Allocation as AllocationModel;
+use App\Models\Allocation as AllocationModel;
 
 class EloquentAllocationRepository implements AllocationRepositoryInterface
 {

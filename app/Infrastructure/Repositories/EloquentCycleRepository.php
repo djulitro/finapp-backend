@@ -8,7 +8,7 @@ use App\Domain\Entities\Cycle as CycleEntity;
 use App\Domain\Repositories\CycleRepositoryInterface;
 use App\Domain\ValueObjects\CycleStatus;
 use App\Domain\ValueObjects\Money;
-use App\Infrastructure\Models\Cycle as CycleModel;
+use App\Models\Cycle as CycleModel;
 
 class EloquentCycleRepository implements CycleRepositoryInterface
 {

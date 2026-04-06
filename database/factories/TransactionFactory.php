@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Infrastructure\Models\Transaction;
-use App\Infrastructure\Models\Week;
+use App\Models\Transaction;
+use App\Models\Week;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

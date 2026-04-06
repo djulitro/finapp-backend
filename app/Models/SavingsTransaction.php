@@ -2,30 +2,33 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Models;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Allocation extends Model
+class SavingsTransaction extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $table = 'allocations';
+    protected $table = 'savings_transactions';
 
     protected $fillable = [
         'id',
+        'user_id',
         'cycle_id',
-        'source',
-        'target',
         'amount',
-        'notes',
+        'type',
+        'reason',
+        'description',
+        'date',
     ];
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'date'   => 'date',
     ];
 
     public function cycle(): BelongsTo
