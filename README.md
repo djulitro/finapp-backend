@@ -27,7 +27,186 @@ Laravel has the most extensive and thorough [documentation](https://laravel.com/
 
 If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Laravel Sponsors
+## finapp-backend
+
+Backend of **finapp** — a personal finance app based on **pay-cycle logic** (not calendar months), built with Laravel 12 + Clean Architecture + Docker.
+
+---
+
+## 🏗️ Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Laravel 12 |
+| Database | MySQL 8 |
+| Auth | Laravel Sanctum |
+| Containers | Docker + docker-compose |
+| Architecture | Clean Architecture |
+| API | RESTful JSON |
+
+---
+
+## 🚀 Quick Start (Docker)
+
+```bash
+# 1. Copy env
+cp .env.example .env
+
+# 2. Start containers
+docker-compose up -d
+
+# 3. Enter the app container
+docker exec -it finapp_app bash
+
+# 4. Install dependencies
+composer install
+
+# 5. Generate key
+php artisan key:generate
+
+# 6. Run migrations
+php artisan migrate
+
+# 7. Seed demo data
+php artisan db:seed
+
+# Access: http://localhost:8000
+```
+
+---
+
+## 🧠 Business Logic Summary
+
+### Financial Cycles
+- Every income creates a new **Cycle** — independent, no mixing of money
+- If income lands Mon/Tue → cycle starts same day (that Monday)
+- If income lands Wed or later → cycle starts **next Monday**
+- Cycles have **4 or 5 complete weeks** (Mon–Sun)
+
+### 50 / 30 / 20 Rule
+- **50%** → needs (fixed recurring expenses like rent, utilities)
+- **30%** → wants (weekly spending + fixed wants like Netflix)
+- **20%** → savings
+
+### Wants Budget
+```
+wants_available = 30% income - fixed_wants_expenses
+weekly_budget   = wants_available / number_of_weeks
+```
+
+### Needs Remaining Allocation
+Users can manually allocate the surplus from needs (50%) to:
+- `savings` → auto-creates a savings deposit
+- `wants`   → adds extra to wants pool
+
+### Savings
+Transaction-based ledger (deposits / withdrawals). Balance = `sum(deposits) - sum(withdrawals)`.
+
+### Expense Status
+Recurring expenses have `pending | paid` status **per cycle** — visual only, does not affect calculations.
+
+---
+
+## 📡 API Endpoints
+
+### Auth
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Register |
+| POST | `/api/auth/login` | Login → returns Sanctum token |
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/auth/me` | Current user |
+
+### Cycles
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/cycles` | List all cycles |
+| POST | `/api/cycles` | Create cycle (auto-generates weeks) |
+| GET | `/api/cycles/{id}` | Get cycle |
+| GET | `/api/cycles/{id}/budget` | Full budget distribution snapshot |
+
+### Weeks
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/cycles/{id}/weeks` | Weeks of a cycle |
+| PATCH | `/api/weeks/{id}` | Adjust week budget |
+
+### Transactions
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/transactions` | Register daily expense |
+| GET | `/api/weeks/{id}/transactions` | Transactions in a week |
+
+### Recurring Expenses
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/expenses` | List all |
+| POST | `/api/expenses` | Create |
+| PUT | `/api/expenses/{id}` | Update |
+| DELETE | `/api/expenses/{id}` | Delete |
+| PATCH | `/api/expenses/{id}/mark-paid` | Mark as paid for a cycle |
+
+### Savings
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/savings` | List + balance |
+| POST | `/api/savings` | Deposit or withdrawal |
+
+### Allocations
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/cycles/{id}/allocations` | Allocate needs_remaining to savings or wants |
+
+---
+
+## 🗂️ Project Structure
+
+```
+app/
+├── Domain/                  # Core business logic (no Laravel deps)
+│   ├── Entities/            # Cycle, Week, Transaction, etc.
+│   ├── ValueObjects/        # Money, CycleStatus, ExpenseStatus, etc.
+│   └── Repositories/        # Interfaces only
+│
+├── Application/             # Use cases orchestrating domain
+│   ├── DTOs/
+│   ├── Services/            # CycleCalculatorService, WeekGeneratorService
+│   └── UseCases/
+│       ├── Cycle/
+│       ├── Week/
+│       ├── Transaction/
+│       ├── RecurringExpense/
+│       ├── Savings/
+│       ├── Allocation/
+│       └── Budget/
+│
+├── Infrastructure/          # Eloquent models + repo implementations
+│   ├── Models/
+│   └── Repositories/
+│
+└── Http/                    # Controllers, FormRequests, Resources
+    ├── Controllers/Api/
+    ├── Requests/
+    └── Resources/
+```
+
+---
+
+## 🌱 Demo Credentials
+
+After seeding:
+- **Email:** `demo@finapp.test`
+- **Password:** `password`
+
+---
+
+## 🔑 Auth
+
+All protected endpoints require:
+```
+Authorization: Bearer <token>
+```
+ Sponsors
 
 We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 

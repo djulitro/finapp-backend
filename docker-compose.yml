@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: finapp_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+    networks:
+      - finapp_network
+    depends_on:
+      - mysql
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: finapp_nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8000}:80"
+    volumes:
+      - .:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - finapp_network
+    depends_on:
+      - app
+
+  mysql:
+    image: mysql:8.0
+    container_name: finapp_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-finapp}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret}
+      MYSQL_USER: ${DB_USERNAME:-finapp_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-finapp_pass}
+    ports:
+      - "${DB_HOST_PORT:-3307}:3306"
+    volumes:
+      - finapp_mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    networks:
+      - finapp_network
+
+volumes:
+  finapp_mysql_data:
+    driver: local
+
+networks:
+  finapp_network:
+    driver: bridge
